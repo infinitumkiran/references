@@ -14,7 +14,7 @@ import Control.Instances.Morph
 import Control.Monad
 import Control.Monad.State (StateT)
 import Control.Monad.Writer (WriterT)
-import Control.Monad.Trans.List (ListT(..))
+-- import Control.Monad.Trans.List (ListT(..))
 import Control.Monad.Trans.Maybe (MaybeT(..))
 import Control.Monad.ST (ST)
 import Data.Proxy
@@ -164,10 +164,10 @@ instance Monad m => MorphControl m (MaybeT m) where
   sink = liftM MaybeMSt . runMaybeT
   pullBack = MaybeT . liftM fromMaybeMSt
 
-instance Monad m => MorphControl m (ListT m) where
-  newtype MSt m (ListT m) a = ListMSt { fromListMSt :: [a] }
-  sink = liftM ListMSt . runListT
-  pullBack = ListT . liftM fromListMSt
+-- instance Monad m => MorphControl m (ListT m) where
+--   newtype MSt m (ListT m) a = ListMSt { fromListMSt :: [a] }
+--   sink = liftM ListMSt . runListT
+--   pullBack = ListT . liftM fromListMSt
 
 -- FIXME: conflicts with other instance declarations
 -- instance (Monad m, Morph m m) => MorphControl m m where
