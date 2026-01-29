@@ -1,4 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
+{-# LANGUAGE CPP #-}
 -- | A module for creating lenses to fields of simple, tuple data structures
 -- like pairs, triplets, and so on.
 module Control.Reference.TH.Tuple (TupleConf(..), hsTupConf, makeTupleRefs) where
@@ -29,6 +30,7 @@ makeTupleRefs conf n m
                   `mapM` [ (x, y) | x <- [0..(n-1)]
                                   , y <- [(max 2 (x+1))..m] ])
 
+#if __GLASGOW_HASKELL__ <= 906
 genClass :: Int -> Q (Maybe Dec)
 genClass i
   = do declared <- classDeclared i
@@ -46,6 +48,37 @@ genClass i
                              [ SigD (lensFun i)
                                     (foldl AppT (ConT ''Lens) (map VarT [s,t,a,b]))
                              ]
+#else
+genClass :: Int -> Q (Maybe Dec)
+genClass i = do
+  declared <- classDeclared i
+  if declared
+    then return Nothing
+    else Just <$> genClass' i
+  where
+    genClass' i = do
+      s <- newName "s"
+      t <- newName "t"
+      a <- newName "a"
+      b <- newName "b1"
+
+      let tvars = map (\v -> PlainTV v BndrReq) [s, t, a, b]
+
+      return $
+        ClassD
+          []
+          (lensClass i)
+          tvars
+          [ FunDep [s] [a]
+          , FunDep [t] [b]
+          , FunDep [a, t] [s]
+          , FunDep [b, s] [t]
+          ]
+          [ SigD
+              (lensFun i)
+              (foldl AppT (ConT ''Lens) (map VarT [s, t, a, b]))
+          ]
+#endif
 
 lensClass :: Int -> Name
 lensClass i = mkName ("Lens_" ++ show (i+1))

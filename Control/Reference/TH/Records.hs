@@ -66,7 +66,7 @@ makeReferences n
        case inf of
          TyConI decl -> case newtypeToData decl of
            DataD _ tyConName args _ cons _ ->
-              createReferences tyConName (args ^? traversal&typeVarName) cons
+              createReferences tyConName (args ^? traversal & fromTraversal typeVarName) cons
            _ -> fail "makeReferences: Unsupported data type"
          _ -> fail "makeReferences: Expected the name of a data type or newtype"
 

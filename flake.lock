@@ -5,11 +5,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1685662779,
-        "narHash": "sha256-cKDDciXGpMEjP1n6HlzKinN0H+oLmNpgeCTzYnsA2po=",
+        "lastModified": 1768135262,
+        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "71fb97f0d875fd4de4994dfb849f2c75e17eb6c3",
+        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
         "type": "github"
       },
       "original": {
@@ -23,11 +23,11 @@
         "nixpkgs-lib": "nixpkgs-lib_2"
       },
       "locked": {
-        "lastModified": 1765835352,
-        "narHash": "sha256-XswHlK/Qtjasvhd1nOa1e8MgZ8GS//jBoTqWtrS1Giw=",
+        "lastModified": 1768135262,
+        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "a34fae9c08a15ad73f295041fec82323541400a9",
+        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
         "type": "github"
       },
       "original": {
@@ -38,11 +38,11 @@
     },
     "haskell-flake": {
       "locked": {
-        "lastModified": 1686160859,
-        "narHash": "sha256-UE+0TQHyPxF8jhbLEeqvNQAy7B79bBix/rpFrf5nsn0=",
+        "lastModified": 1769355516,
+        "narHash": "sha256-HHoaDIz42Yfd4Ll8ik9tYN3Q/77hesaNhD/GZ/ZZzD0=",
         "owner": "srid",
         "repo": "haskell-flake",
-        "rev": "908a59167f78035a123ab71ed77af79bed519771",
+        "rev": "692b0799558e361a9029541f0630c91b8dc96744",
         "type": "github"
       },
       "original": {
@@ -53,11 +53,11 @@
     },
     "haskell-flake_2": {
       "locked": {
-        "lastModified": 1767025773,
-        "narHash": "sha256-yiJDBXfcTQJGhENquQLD+U3IAXiplv7M5myXz7oBF6k=",
+        "lastModified": 1769355516,
+        "narHash": "sha256-HHoaDIz42Yfd4Ll8ik9tYN3Q/77hesaNhD/GZ/ZZzD0=",
         "owner": "srid",
         "repo": "haskell-flake",
-        "rev": "396eb65d91bf5eed4a61da8bd0b025059591445e",
+        "rev": "692b0799558e361a9029541f0630c91b8dc96744",
         "type": "github"
       },
       "original": {
@@ -73,14 +73,18 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1767097160,
-        "narHash": "sha256-fXTShvhItNffYkuKPg8oDnMp+ZVDA++XKKipyjTN7zs=",
-        "path": "/home/kiran/repos/instance-control",
-        "type": "path"
+        "lastModified": 1769603854,
+        "narHash": "sha256-s6kiRdM/bp0wCqmgok/4ZvWnTPmwUOKkbDoHpEV500c=",
+        "ref": "refs/heads/master",
+        "rev": "7a0ab66ffa44f8634857440701b8451a20436756",
+        "revCount": 25,
+        "type": "git",
+        "url": "https://github.com/infinitumkiran/instance-control.git"
       },
       "original": {
-        "path": "/home/kiran/repos/instance-control",
-        "type": "path"
+        "rev": "7a0ab66ffa44f8634857440701b8451a20436756",
+        "type": "git",
+        "url": "https://github.com/infinitumkiran/instance-control.git"
       }
     },
     "nixpkgs": {
@@ -101,19 +105,16 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "dir": "lib",
-        "lastModified": 1685564631,
-        "narHash": "sha256-8ywr3AkblY4++3lIVxmrWZFzac7+f32ZEhH/A8pNscI=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "4f53efe34b3a8877ac923b9350c874e3dcd5dc0a",
+        "lastModified": 1765674936,
+        "narHash": "sha256-k00uTP4JNfmejrCLJOwdObYC9jHRrr/5M/a/8L2EIdo=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "2075416fcb47225d9b68ac469a5c4801a9c4dd85",
         "type": "github"
       },
       "original": {
-        "dir": "lib",
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
         "type": "github"
       }
     },

@@ -1,5 +1,6 @@
 {-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE LiberalTypeSynonyms, FlexibleContexts #-}
+{-# LANGUAGE CPP #-}
 
 -- | An example module that adds references for Template Haskell.
 -- These references are used to create the TH functions that generate references.
@@ -10,6 +11,9 @@ import Control.Reference.TupleInstances
 
 import Control.Applicative
 import Language.Haskell.TH
+
+import Data.Foldable (toList)
+import Data.Monoid (First(..))
 
 -- | Reference all type variables inside a type
 typeVariableNames :: Simple Traversal Type Name
@@ -33,16 +37,40 @@ typeVariables = fromTraversal typeVariables'
 freeTypeVariables :: Simple Traversal Type Type
 freeTypeVariables = fromTraversal (freeTypeVariables' [])
   where freeTypeVariables' bn f (ForallVisT vars t) 
-          = ForallVisT vars <$> freeTypeVariables' (bn ++ (vars ^? traversal&typeVarName)) f t
+          = ForallVisT vars <$> freeTypeVariables' (bn ++ (vars ^? traversal & fromTraversal typeVarName)) f t
         freeTypeVariables' bn f (AppT t1 t2) = AppT <$> freeTypeVariables' bn f t1 <*> freeTypeVariables' bn f t2
         freeTypeVariables' bn f (SigT t k) = SigT <$> freeTypeVariables' bn f t <*> pure k
         freeTypeVariables' bn f tv@(VarT n) = if n `elem` bn then pure tv else f tv
         freeTypeVariables' bn _ t = pure t
  
 -- | Reference the name of the type variable inside a type variable binder
-typeVarName :: Simple Lens (TyVarBndr ()) Name
-typeVarName = lens (\case PlainTV n _ -> n; KindedTV n _ k -> n) 
-                   (\n' -> \case PlainTV _ s -> PlainTV n' s; KindedTV _ s k' -> KindedTV n' s k')
+
+#if __GLASGOW_HASKELL__ <= 906
+-- Old GHC: TyVarBndr () and lens-style Traversal'
+import Control.Lens (Traversal')
+
+-- lens-style traversal for older GHCs
+typeVarName :: Traversal' (TyVarBndrCompat) Name
+typeVarName f (PlainTV n _)    = PlainTV <$> f n <*> pure ()
+typeVarName f (KindedTV n _ k) = KindedTV <$> f n <*> pure () <*> pure k
+
+#else
+
+-- applicative form of traversal for GHC >= 9.8
+typeVarName
+  :: forall f flag. Applicative f
+  => (Name -> f Name)
+  -> TyVarBndr flag
+  -> f (TyVarBndr flag)
+typeVarName f (PlainTV n flag)    = PlainTV <$> f n <*> pure flag
+typeVarName f (KindedTV n flag k) = KindedTV <$> f n <*> pure flag <*> pure k
+
+-- helper to extract Names from TyVarBndr
+getTypeVarNames :: TyVarBndr flag -> [Name]
+getTypeVarNames tv = case getFirst $ getConst $ typeVarName (Const . First . Just) tv of
+                       Just n -> [n]
+                       Nothing -> []
+#endif
                    
 -- | Reference the characters of the name.
 -- If changed there is no guarantee that the created name will be unique.
@@ -113,7 +141,14 @@ definedConstructors
         createConOrNewtype c n tv k cons d = DataD c n tv k cons d
         
 -- | Accesses the type variables of a definition
-definedTypeArgs :: Simple Partial Dec [TyVarBndr ()]
+
+#if __GLASGOW_HASKELL__ <= 906
+type TyVarBndrCompat = TyVarBndr ()
+#else
+type TyVarBndrCompat = TyVarBndr BndrVis
+#endif
+
+definedTypeArgs :: Simple Partial Dec [TyVarBndrCompat]
 definedTypeArgs
   = partial (\case DataD c n tv k con d     -> Right (tv, \tv' -> DataD c n tv' k con d) 
                    NewtypeD c n tv k con d  -> Right (tv, \tv' -> NewtypeD c n tv' k con d) 
